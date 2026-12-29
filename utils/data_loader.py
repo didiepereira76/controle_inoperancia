@@ -31,10 +31,11 @@ def _id_planilha(chave, padrao, chave_legada=None):
 
 
 # Fonte de dados de cada ano.
-# - Anos com "planilha" são lidos online (Google Planilhas) com fallback para o CSV local.
+# - Anos com "planilha" são lidos online (Google Planilhas) com fallback para o CSV local,
+#   se o arquivo existir (a reserva de um ano em andamento é opcional; ela é exportada no fechamento).
 # - Anos sem "planilha" são sempre lidos do CSV local (dados fechados / históricos).
 # Para incluir um novo ano: crie a planilha com a aba BD_Looker, compartilhe como
-# "Qualquer pessoa com o link → Leitor", adicione a entrada abaixo e um CSV de fallback.
+# "Qualquer pessoa com o link → Leitor" e adicione a entrada abaixo.
 FONTES_POR_ANO = {
     2024: {"csv": "Controle_de_CE_2024_-_BD_Looker.csv"},
     2025: {"csv": "Controle_de_CE_2025_-_BD_Looker.csv"},
@@ -100,7 +101,9 @@ def _carregar_ano(ano, fonte):
             if df.empty:
                 st.sidebar.info(f"📭 Planilha de {ano} lida online — ainda sem registros.")
         except Exception:
-            st.sidebar.warning(f"⚠️ Não foi possível carregar {ano} online (verifique se a planilha está compartilhada para 'Qualquer pessoa com o link' ler). Carregando arquivo local.")
+            reserva = ("Carregando arquivo local." if (BASE_DIR / fonte["csv"]).exists()
+                       else "Não há arquivo local de reserva para este ano.")
+            st.sidebar.warning(f"⚠️ Não foi possível carregar {ano} online (verifique se a planilha está compartilhada para 'Qualquer pessoa com o link' ler). {reserva}")
             df = _ler_csv_local(fonte["csv"])
     else:
         df = _ler_csv_local(fonte["csv"])

@@ -81,11 +81,11 @@ Cadastro locais (CSV) ───────────────────�
 
 ### Como incluir um novo ano
 
-1. Criar a planilha com a aba `BD_Looker` (cabeçalho: `Data, Equipamento, Número(s) CE, Inoperância (Minutos)`), **sem registros de outros anos**.
+1. Criar a planilha do ano, com as abas mensais e a aba oculta `BD_Looker` (cabeçalho: `Data, Equipamento, Número(s) CE, Inoperância (Minutos)`), **sem registros de outros anos**. A `BD_Looker` é gerada pelo botão "Painel Looker Studio" a partir das abas mensais.
 2. Compartilhar como "Qualquer pessoa com o link → Leitor".
-3. Adicionar a entrada em `FONTES_POR_ANO` e criar o CSV de fallback `Controle_de_CE_<ano>_-_BD_Looker.csv` (só o cabeçalho).
+3. Adicionar a entrada em `FONTES_POR_ANO` com a chave `planilha`. A chave `csv` aponta onde ficará a reserva local (`Controle_de_CE_<ano>_-_BD_Looker.csv`). O arquivo **não precisa existir** enquanto o ano está em andamento: sem ele, o app só avisa que não há reserva.
 4. Adicionar a cor do ano em `CORES_POR_ANO` (`utils/components.py`).
-5. Quando um ano fechar: exportar o CSV final, salvar por cima do fallback e remover a chave `planilha` da entrada daquele ano.
+5. Quando um ano fechar: exportar o CSV final da `BD_Looker`, salvar com esse nome e remover a chave `planilha` da entrada daquele ano.
 
 ## 6. Cache e atualização
 

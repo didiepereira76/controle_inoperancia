@@ -30,7 +30,7 @@
 
 ## 📅 Virada para 2027 (2026-12-29)
 
-- [x] Planilha de 2027 ligada online (aba `BD_Looker`) com CSV de fallback.
+- [x] Planilha de 2027 ligada online (aba `BD_Looker`). Ainda sem CSV de reserva, que é exportado no fechamento do ano.
 - [x] "2026" fixo no código substituído pela configuração `FONTES_POR_ANO`; cores em `CORES_POR_ANO`.
 - [x] Proteção contra planilha de ano novo criada como cópia de outro ano.
 - [x] Deduplicação de série repetida no cadastro de locais (radar 810 tinha as horas contadas em dobro).

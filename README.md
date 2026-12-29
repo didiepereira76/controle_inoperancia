@@ -14,7 +14,7 @@ Copie a pasta inteira do projeto contendo os seguintes arquivos:
     *   `Controle_de_CE_2024_-_BD_Looker.csv`
     *   `Controle_de_CE_2025_-_BD_Looker.csv`
     *   `Controle_de_CE_2026_-_BD_Looker.csv`
-    *   `Controle_de_CE_2027_-_BD_Looker.csv`
+    *   (2027 ainda não tem CSV: os dados vêm só da planilha online até o ano fechar)
     *   `Controle_de_CE_-_locais.csv`
 
 ---

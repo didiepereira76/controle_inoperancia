@@ -60,7 +60,7 @@ Dashboard Streamlit da **GTSV (Gerência de Tecnologia em Sistema Viário / CET)
 
 ## Virada para 2027 (2026-12-29)
 
-- 2027 ligado online (mesmo esquema de 2026), com CSV de fallback contendo só o cabeçalho. 2026 continua online até fechar.
+- 2027 ligado online (mesmo esquema de 2026), ainda sem CSV de reserva: um CSV só com cabeçalho não acrescentava nada e foi removido. A reserva é exportada quando o ano fecha. 2026 continua online até fechar.
 - O "2026" fixo no código virou a configuração `FONTES_POR_ANO`.
 - **Proteção contra cópia:** a planilha de 2027 foi criada com os mesmos 713 registros de 2026. Ano com registros idênticos aos de outro ano é ignorado, com aviso.
 - **Bug corrigido:** o radar 810 estava cadastrado 2× em `Controle_de_CE_-_locais.csv` e tinha as horas contadas em dobro. O cadastro foi corrigido (linha única: "Av. Nossa Senhora de Fátima defronte nº 400"), e o código continua deduplicando qualquer série repetida, com aviso.

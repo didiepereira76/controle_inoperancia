@@ -16,7 +16,7 @@
 | 2024 | CSV local | Sempre estático (histórico) |
 | 2025 | CSV local | Sempre estático (histórico) |
 | 2026 | Google Sheets (aba `BD_Looker`) | Online; cai para CSV local se indisponível |
-| 2027 | Google Sheets (aba `BD_Looker`) | Online; cai para CSV local (hoje só com cabeçalho) |
+| 2027 | Google Sheets (aba `BD_Looker`) | Online; ainda sem CSV de reserva (é exportado quando o ano fecha) |
 
 **Regra:** anos fechados são lidos só do CSV local. Anos com planilha configurada (2026 e 2027) são lidos online, com fallback para o CSV. A configuração fica em `FONTES_POR_ANO` (`utils/data_loader.py`).
 
