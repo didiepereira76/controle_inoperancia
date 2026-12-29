@@ -3,7 +3,7 @@ import time
 from pathlib import Path
 
 import streamlit as st
-from utils.data_loader import carregar_dados_sistema, MESES
+from utils.data_loader import carregar_dados_sistema, MESES, FONTES_POR_ANO
 
 # Diretório do projeto, para localizar assets independentemente do cwd
 BASE_DIR = Path(__file__).resolve().parent
@@ -66,12 +66,15 @@ st.markdown("<hr>", unsafe_allow_html=True)
 # Bloco de Filtros
 col1, col2, col3 = st.columns(3)
 with col1:
-    anos = sorted(df["Ano"].unique().tolist())
+    # Lista todos os anos configurados, inclusive os que ainda não têm registros (ex.: ano recém-aberto)
+    anos = sorted(FONTES_POR_ANO)
     ano_sel = st.multiselect("Ano", anos, default=anos)
 with col2:
     # UX aprimorada: mapeamento do seletor de equipamentos mostrando também o endereço
     df_equip_map = df[df["Ano"].isin(ano_sel)][["Equipamento", "Locais"]].drop_duplicates().sort_values("Equipamento")
-    df_equip_map["Exibicao"] = df_equip_map["Equipamento"] + " - " + df_equip_map["Locais"]
+    # astype(str) nas duas colunas: sem isso, um filtro sem registros (nenhum ano, ou só um ano
+    # ainda vazio) quebra ao somar texto PyArrow com object
+    df_equip_map["Exibicao"] = df_equip_map["Equipamento"].astype(str) + " - " + df_equip_map["Locais"].astype(str)
     equipamentos = ["Todos"] + df_equip_map["Exibicao"].tolist()
     equip_sel = st.selectbox("Equipamento", equipamentos)
 with col3:
@@ -84,6 +87,11 @@ with col3:
         sentido_str = "Todos"
     
     st.text_input("Sentido do Equipamento", value=sentido_str, disabled=True)
+
+# Avisa quando algum ano selecionado ainda não tem registros (evita que o painel zerado pareça erro)
+anos_sem_registros = [a for a in ano_sel if a not in set(df["Ano"])]
+if anos_sem_registros:
+    st.info(f"📭 {', '.join(map(str, anos_sem_registros))}: ainda sem registros.")
 
 # Processa filtros
 dff = df[df["Ano"].isin(ano_sel)].copy()

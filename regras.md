@@ -24,7 +24,7 @@
 
 **Proteção contra cópia:** se a planilha de um ano tiver exatamente os mesmos registros de outro ano (ex.: planilha nova criada como cópia da anterior), ela é **ignorada** e aparece um aviso na barra lateral, para não duplicar os totais.
 
-**Planilha vazia:** uma planilha online sem registros (só o cabeçalho) é lida normalmente e gera o aviso "ainda sem registros"; o ano simplesmente não aparece no filtro até ter dados.
+**Planilha vazia:** uma planilha online sem registros (vazia ou só com o cabeçalho) é lida normalmente e gera o aviso "ainda sem registros". O ano aparece no filtro mesmo assim (ver §8).
 
 ## 3. Estrutura esperada dos dados de CE
 
@@ -74,7 +74,8 @@ Essa regra vale tanto para o card "Número CE's" quanto para a coluna "Número d
 
 ## 8. Filtros
 
-- **Ano:** multisseleção; por padrão todos os anos vêm selecionados.
+- **Ano:** multisseleção; lista **todos os anos configurados** em `FONTES_POR_ANO`, inclusive os que ainda não têm registros, e por padrão todos vêm selecionados. Se algum ano selecionado não tiver registros, aparece o aviso "<ano>: ainda sem registros".
+- Com filtros que não retornam nenhum registro (nenhum ano selecionado, ou só um ano vazio), o painel mostra cards zerados e gráficos e tabela vazios, sem erro.
 - **Equipamento:** opção `"Todos"` + lista `"código - local"`; ao filtrar, extrai-se o código antes do ` - `.
 - **Sentido:** campo somente leitura, derivado do equipamento selecionado; `"Todos"` quando nenhum equipamento específico está filtrado; `"Não Cadastrado"` se o equipamento não tiver sentido cadastrado.
 - A lista de equipamentos respeita o filtro de ano já aplicado.
