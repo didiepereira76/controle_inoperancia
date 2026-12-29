@@ -4,7 +4,7 @@
 
 ## 1. Conceitos
 
-- **CE (Comunicado de Evento):** registro de uma ocorrência de inoperância de um radar. Identificado por um número (ex.: `CE: 009`).
+- **CE (Comunicado Externo):** registro de uma ocorrência de inoperância de um radar. Identificado por um número (ex.: `CE: 009`).
 - **Equipamento / Série:** o radar, identificado por um código numérico (ex.: `337`).
 - **Inoperância:** tempo em que o radar ficou fora de operação, registrado em **minutos** e convertido para **horas** na análise.
 - **Local / Sentido:** dados cadastrais do equipamento (endereço e sentido da via).
@@ -15,9 +15,16 @@
 |---|---|---|
 | 2024 | CSV local | Sempre estático (histórico) |
 | 2025 | CSV local | Sempre estático (histórico) |
-| 2026 | Google Sheets (aba `BD_Looker`) | Ano ativo; cai para CSV local se indisponível |
+| 2026 | Google Sheets (aba `BD_Looker`) | Online; cai para CSV local se indisponível |
+| 2027 | Google Sheets (aba `BD_Looker`) | Online; cai para CSV local (hoje só com cabeçalho) |
 
-**Regra:** anos anteriores nunca são buscados online — são dados fechados. Apenas o ano ativo (2026) é dinâmico.
+**Regra:** anos fechados são lidos só do CSV local. Anos com planilha configurada (2026 e 2027) são lidos online, com fallback para o CSV. A configuração fica em `FONTES_POR_ANO` (`utils/data_loader.py`).
+
+**Ano do registro:** o `Ano` vem da **fonte** (de qual arquivo/planilha o registro saiu), não da data. Nas planilhas atuais, todas as datas estão com o ano 2024; da data só se aproveita o **mês**.
+
+**Proteção contra cópia:** se a planilha de um ano tiver exatamente os mesmos registros de outro ano (ex.: planilha nova criada como cópia da anterior), ela é **ignorada** e aparece um aviso na barra lateral, para não duplicar os totais.
+
+**Planilha vazia:** uma planilha online sem registros (só o cabeçalho) é lida normalmente e gera o aviso "ainda sem registros"; o ano simplesmente não aparece no filtro até ter dados.
 
 ## 3. Estrutura esperada dos dados de CE
 
@@ -36,6 +43,7 @@ Arquivo `Controle_de_CE_-_locais.csv` com 3 colunas: `Série`, `Locais`, `Sentid
 
 - A junção com os dados de CE é feita por **Equipamento = Série**.
 - Equipamento sem cadastro correspondente recebe `Local = "Não Cadastrado"` e `Sentido = "Não Cadastrado"`.
+- **Série repetida no cadastro:** fica só o primeiro cadastro, e aparece um aviso na barra lateral. Sem isso, os registros daquele radar seriam duplicados no merge e as horas contadas em dobro.
 
 ## 5. Limpeza e normalização
 

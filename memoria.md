@@ -4,11 +4,11 @@
 
 ## O que é
 
-Dashboard Streamlit da **GTSV (Gerência de Tecnologia em Sistema Viário / CET)** para monitorar a **inoperância de radares** de trânsito. Lê registros de CEs (Comunicados de Evento), consolida por ano/equipamento/local e exibe métricas, gráficos e tabela analítica. Somente leitura.
+Dashboard Streamlit da **GTSV (Gerência de Tecnologia em Sistema Viário / CET)** para monitorar a **inoperância de radares** de trânsito. Lê registros de CEs (Comunicados Externos), consolida por ano/equipamento/local e exibe métricas, gráficos e tabela analítica. Somente leitura.
 
 ## Vocabulário
 
-- **CE:** Comunicado de Evento = uma ocorrência de inoperância (ex.: `CE: 009`).
+- **CE:** Comunicado Externo = uma ocorrência de inoperância (ex.: `CE: 009`).
 - **Série / Equipamento:** código do radar (ex.: `337`).
 - **Inoperância:** tempo fora de operação (registrado em minutos, exibido em horas).
 - **Locais / Sentido:** cadastro do equipamento (endereço e sentido da via).
@@ -43,10 +43,11 @@ Dashboard Streamlit da **GTSV (Gerência de Tecnologia em Sistema Viário / CET)
 
 ## Pontos de atenção / dívidas conhecidas
 
-- **Ano ativo fixo em "2026"** (texto e `TAB_2026`) — revisar na virada de ano.
-- **Paleta de cores por ano** cobre só 2024–2026 — estender ao adicionar anos.
-- **Requisito de compartilhamento** da planilha Google: "Qualquer pessoa com o link pode ler".
-- `SPREADSHEET_ID` atual: `1b5Mv47_1BnW7yy7U2ijL46qo4vmEDIWNcI0DZiMOWZ0` (aba `BD_Looker`).
+- **Anos e fontes** configurados em `FONTES_POR_ANO` (`utils/data_loader.py`); cores em `CORES_POR_ANO` (`utils/components.py`). Passo a passo para um novo ano em `arquitetura.md` §5.
+- **Requisito de compartilhamento** das planilhas Google: "Qualquer pessoa com o link pode ler".
+- Planilhas (aba `BD_Looker`): 2026 = `1b5Mv47_1BnW7yy7U2ijL46qo4vmEDIWNcI0DZiMOWZ0` · 2027 = `1dO4rVnPuZk_Ymujzt9xSdztdUwHzwu5poT-Ou5jivAQ`.
+- **Datas com ano 2024 em todas as fontes** — o `Ano` vem da fonte, não da data (só o mês é usado).
+- **Aba com nome errado não dá erro no Google**: ele devolve a primeira aba em silêncio. A checagem de 4 colunas é o que pega esse caso.
 - **Segurança da tabela:** `to_html` em `render_analytical_table` escapa o conteúdo por padrão; **nunca** usar `escape=False`, pois os dados vêm de planilha pública.
 
 ## Revisão de código aplicada (2026-10-15)
@@ -56,6 +57,13 @@ Dashboard Streamlit da **GTSV (Gerência de Tecnologia em Sistema Viário / CET)
 - Top 10 CEs passou a explodir CEs combinadas (consistência entre painéis).
 - Lógica de CE e layout de gráficos extraídos para helpers em `components.py` (fim da duplicação).
 - Aviso na sidebar quando há datas inválidas; `requirements.txt` com versões mínimas fixadas.
+
+## Virada para 2027 (2026-12-29)
+
+- 2027 ligado online (mesmo esquema de 2026), com CSV de fallback contendo só o cabeçalho. 2026 continua online até fechar.
+- O "2026" fixo no código virou a configuração `FONTES_POR_ANO`.
+- **Proteção contra cópia:** a planilha de 2027 foi criada com os mesmos 713 registros de 2026. Ano com registros idênticos aos de outro ano é ignorado, com aviso.
+- **Bug corrigido:** o radar 810 estava cadastrado 2× em `Controle_de_CE_-_locais.csv` e tinha as horas contadas em dobro. Agora a série repetida é deduplicada, com aviso.
 
 ## Como rodar
 

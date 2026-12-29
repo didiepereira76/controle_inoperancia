@@ -14,6 +14,7 @@ Copie a pasta inteira do projeto contendo os seguintes arquivos:
     *   `Controle_de_CE_2024_-_BD_Looker.csv`
     *   `Controle_de_CE_2025_-_BD_Looker.csv`
     *   `Controle_de_CE_2026_-_BD_Looker.csv`
+    *   `Controle_de_CE_2027_-_BD_Looker.csv`
     *   `Controle_de_CE_-_locais.csv`
 
 ---
@@ -43,13 +44,12 @@ O Streamlit iniciará um servidor local e abrirá automaticamente o painel estil
 ---
 
 ## 🌐 Integração com o Google Planilhas (Online)
-O dashboard está programado para buscar as informações do ano atual (**2026**) diretamente online. 
+O dashboard busca os dados de **2026** e **2027** diretamente online (2024 e 2025 vêm dos CSVs locais).
 
 ### Como funciona:
-*   O ID da planilha de 2026 está definido no topo do arquivo `dashboard.py`:
-    ```python
-    SPREADSHEET_ID = "1b5Mv47_1BnW7yy7U2ijL46qo4vmEDIWNcI0DZiMOWZ0"
-    ```
-*   A aplicação consome a aba nomeada especificamente como **`BD_Looker`**.
-*   **Requisito de Compartilhamento:** A planilha no Google Drive precisa estar com a permissão definida para **"Qualquer pessoa com o link pode ler (Leitor)"**. 
-*   **Fallback Automático:** Caso o computador esteja sem internet ou a planilha esteja privada, o painel exibirá um alerta na barra lateral e carregará os dados locais salvos no arquivo `Controle_de_CE_2026_-_BD_Looker.csv` automaticamente, sem quebrar ou parar o sistema.
+*   Os anos e os IDs das planilhas ficam em `FONTES_POR_ANO`, no topo de `utils/data_loader.py`.
+*   A aplicação consome a aba nomeada especificamente como **`BD_Looker`** em cada planilha.
+*   **Requisito de Compartilhamento:** cada planilha no Google Drive precisa estar com a permissão definida para **"Qualquer pessoa com o link pode ler (Leitor)"**.
+*   **Fallback Automático:** Caso o computador esteja sem internet ou a planilha esteja privada, o painel exibirá um alerta na barra lateral e carregará o CSV local do ano (`Controle_de_CE_<ano>_-_BD_Looker.csv`) automaticamente, sem quebrar ou parar o sistema.
+*   **Planilha nova:** enquanto a planilha de um ano não tiver registros, a barra lateral mostra "ainda sem registros". Se ela for uma cópia com os mesmos registros de outro ano, é ignorada com um aviso.
+*   Passo a passo para incluir um novo ano: veja `arquitetura.md`, seção 5.

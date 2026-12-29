@@ -72,12 +72,20 @@ Cadastro locais (CSV) ───────────────────�
 
 ## 5. Integração com Google Planilhas
 
-- URL consumida:
-  `https://docs.google.com/spreadsheets/d/{SPREADSHEET_ID}/gviz/tq?tqx=out:csv&sheet={TAB_2026}&_t={timestamp}`
-- `SPREADSHEET_ID` e `TAB_2026` ficam no topo de `utils/data_loader.py`.
+- URL consumida (uma por ano com planilha):
+  `https://docs.google.com/spreadsheets/d/{ID}/gviz/tq?tqx=out:csv&sheet=BD_Looker&_t={timestamp}`
+- Os anos e suas fontes ficam em `FONTES_POR_ANO`, no topo de `utils/data_loader.py`. Os IDs podem ser sobrescritos via Streamlit Secrets ou variável de ambiente (`SPREADSHEET_ID_2026` (ou o antigo `SPREADSHEET_ID`), `SPREADSHEET_ID_2027`).
 - O `timestamp` evita cache do lado do Google.
-- **Validação crítica:** se a planilha estiver privada, o Google devolve HTML de login; o Pandas lê sem erro mas gera colunas demais. Por isso valida-se `len(df26.columns) != 4` → dispara fallback.
+- **Validação crítica (4 colunas):** cobre dois casos em que o Pandas lê sem erro mas com formato errado: planilha privada (o Google devolve a página HTML de login) e **aba com nome errado** (o Google devolve **em silêncio a primeira aba** da planilha). Nos dois casos, ativa o fallback para o CSV local.
 - **Requisito:** a planilha precisa estar como "Qualquer pessoa com o link pode ler".
+
+### Como incluir um novo ano
+
+1. Criar a planilha com a aba `BD_Looker` (cabeçalho: `Data, Equipamento, Número(s) CE, Inoperância (Minutos)`), **sem registros de outros anos**.
+2. Compartilhar como "Qualquer pessoa com o link → Leitor".
+3. Adicionar a entrada em `FONTES_POR_ANO` e criar o CSV de fallback `Controle_de_CE_<ano>_-_BD_Looker.csv` (só o cabeçalho).
+4. Adicionar a cor do ano em `CORES_POR_ANO` (`utils/components.py`).
+5. Quando um ano fechar: exportar o CSV final, salvar por cima do fallback e remover a chave `planilha` da entrada daquele ano.
 
 ## 6. Cache e atualização
 

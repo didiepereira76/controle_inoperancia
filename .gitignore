@@ -1,0 +1,13 @@
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Segredos do Streamlit (nunca versionar)
+.streamlit/secrets.toml
+
+# Configuração local do Claude Code
+.claude/

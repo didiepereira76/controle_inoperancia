@@ -4,6 +4,9 @@ import plotly.express as px
 # Cor de acento (verde CET) reutilizada nas barras dos gráficos
 COR_ACENTO = "#c8f050"
 
+# Paleta de verde moderno em degradê para os anos (estender ao incluir um novo ano)
+CORES_POR_ANO = {"2024": "#c8f050", "2025": "#84cc16", "2026": "#10b981", "2027": "#14b8a6"}
+
 
 def _explodir_ces(df_sub):
     """Expande registros com CEs combinadas por '|' em uma linha por CE,
@@ -161,10 +164,9 @@ def render_monthly_history(dff, meses_dict):
     mes_group = mes_group.sort_values(["Ano", "Mes"])
     mes_group["Ano"] = mes_group["Ano"].astype(str)
 
-    # Paleta de verde moderno em degradê para os anos
     fig_mes = px.bar(mes_group, x="Período", y="Inoperancia_Horas",
                      color="Ano", barmode="group",
-                     color_discrete_map={"2024": "#c8f050", "2025": "#84cc16", "2026": "#10b981"},
+                     color_discrete_map=CORES_POR_ANO,
                      text="Inoperancia_Horas",
                      custom_data=["Ano"],
                      labels={"Inoperancia_Horas": "Inoperância em Horas"})

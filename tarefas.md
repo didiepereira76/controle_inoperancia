@@ -28,12 +28,20 @@
 - [x] **Imports não usados removidos** e versões fixadas em `requirements.txt`.
 - [x] **Aviso de datas inválidas** na sidebar.
 
+## 📅 Virada para 2027 (2026-12-29)
+
+- [x] Planilha de 2027 ligada online (aba `BD_Looker`) com CSV de fallback.
+- [x] "2026" fixo no código substituído pela configuração `FONTES_POR_ANO`; cores em `CORES_POR_ANO`.
+- [x] Proteção contra planilha de ano novo criada como cópia de outro ano.
+- [x] Deduplicação de série repetida no cadastro de locais (radar 810 tinha as horas contadas em dobro).
+- [ ] **Limpar a aba `BD_Looker` da planilha de 2027**, mantendo só o cabeçalho (hoje é cópia de 2026 e está sendo ignorada).
+- [ ] **Corrigir o radar 810 em `Controle_de_CE_-_locais.csv`**: deixar só um dos dois endereços.
+- [ ] **Fechar 2026** quando o ano acabar: exportar o CSV final (o fallback local está desatualizado, com 399 linhas contra 713 online) e remover a chave `planilha` de 2026 em `FONTES_POR_ANO`.
+
 ## 🔜 Possíveis próximos passos (sugestões)
 
 > Não são pendências obrigatórias — são oportunidades observadas no código.
 
-- [ ] **Virada de ano:** `TAB_2026` e o rótulo "ano atual (2026)" estão fixos. Considerar derivar o ano ativo dinamicamente (ex.: ano corrente) para evitar edição manual a cada ano.
-- [ ] **Paleta de anos fixa:** o mapa de cores do histórico mensal cobre só 2024–2026; ao adicionar novos anos será preciso estender `color_discrete_map`.
 - [ ] **Teste da integração online:** validar comportamento quando a planilha muda de estrutura ou fica temporariamente fora do ar.
 - [ ] **Filtro por mês/período:** hoje o filtro é por ano e equipamento; um recorte por mês poderia ajudar análises pontuais.
 - [ ] **Indicador de última atualização:** mostrar data/hora da última carga dos dados online.
