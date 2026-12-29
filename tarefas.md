@@ -34,8 +34,8 @@
 - [x] "2026" fixo no código substituído pela configuração `FONTES_POR_ANO`; cores em `CORES_POR_ANO`.
 - [x] Proteção contra planilha de ano novo criada como cópia de outro ano.
 - [x] Deduplicação de série repetida no cadastro de locais (radar 810 tinha as horas contadas em dobro).
-- [ ] **Limpar a aba `BD_Looker` da planilha de 2027**, mantendo só o cabeçalho (hoje é cópia de 2026 e está sendo ignorada).
-- [ ] **Corrigir o radar 810 em `Controle_de_CE_-_locais.csv`**: deixar só um dos dois endereços.
+- [ ] **Limpar a aba `BD_Looker` da planilha de 2027**, mantendo só o cabeçalho (hoje é cópia de 2026 e está sendo ignorada). Ela é gerada pelo botão "Painel Looker Studio" a partir das abas mensais, que em 2027 ainda estão vazias.
+- [x] **Radar 810 corrigido em `Controle_de_CE_-_locais.csv`**: cadastro único, "Av. Nossa Senhora de Fátima defronte nº 400".
 - [ ] **Fechar 2026** quando o ano acabar: exportar o CSV final (o fallback local está desatualizado, com 399 linhas contra 713 online) e remover a chave `planilha` de 2026 em `FONTES_POR_ANO`.
 
 ## 🔜 Possíveis próximos passos (sugestões)
